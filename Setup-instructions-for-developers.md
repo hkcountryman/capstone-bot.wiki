@@ -1,6 +1,6 @@
 [This tutorial](https://www.twilio.com/blog/build-a-whatsapp-chatbot-with-python-flask-and-twilio) has a walkthrough similar to the instructions in this document as well as more information about WhatsApp bots.
 
-### Requirements
+# Requirements
 
 - Python 3.10+ running on Linux
 - [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate): public mirrors and/or your own deployed server
@@ -8,7 +8,7 @@
 - A [free Twilio account](https://www.twilio.com/) (set up the WhatsApp Sandbox according to the instructions in the aforementioned tutorial)
 - [ngrok](https://ngrok.com/)
 
-### Setup
+# Setup
 
 Begin by cloning the repository and entering its directory:
 
@@ -17,7 +17,7 @@ git clone https://github.com/hkcountryman/capstone-bot
 cd capstone-bot
 ```
 
-#### Visual Studio Code
+## Visual Studio Code
 
 If you're using VS Code, get the following extensions:
 
@@ -97,7 +97,7 @@ Notice that some of the values of the environment variables are left up to you t
 
 Now you can run the server from inside the IDE.
 
-#### JSON user file
+## JSON user file
 
 The superuser must run the setup script prior to starting the server (note that it requires activation of the virtual environment to run):
 
@@ -139,7 +139,7 @@ pre-commit install
 
 to create a pre-commit git hook script. You should only need to do this once. Every time you commit, it may reformat your docstrings, meaning you may need to commit again. Try to keep these confined within an 80 character line; pylint will remind you but unfortunately I can't find a good way to handle the formatting.
 
-#### LibreTranslate
+## LibreTranslate
 
 If you wish to host your own LibreTranslate server, you may do so according to the instructions [here](https://github.com/LibreTranslate/LibreTranslate#install-and-run). One reason to do this would be if you need faster translations, especially if you have access to an Nvidia GPU and want to [take advantage of CUDA](https://github.com/LibreTranslate/LibreTranslate#cuda). Another reason is so that WhatsApp's end-to-end encryption is not rendered useless by sending all messages over the internet to a publically hosted server.
 
@@ -153,13 +153,13 @@ While developing, do not allow your computer to sleep with a self-hosted LibreTr
 
 Note that self-hosted Docker containers may take some time to start up. Run `docker ps` to check their status (they should be "healthy", not "starting") and do not attempt to visit http://0.0.0.0:5000/ or make requests to LibreTranslate until after the server has started, as that may cause the container to have the "unhealthy" status.
 
-### Running
+# Running
 
-#### In VS Code (option 1)
+## In VS Code (option 1)
 
 If you created a configuration file in VS Code, you can run with the run or debug buttons in the IDE.
 
-#### With a script (option 2)
+## With a script (option 2)
 
 You may want to create your own start script called `start.sh`. Depending on your terminal emulator, you may need to change the first command (shown below is an example using the Konsole terminal emulator, the line directly beneath the shebang). Fill in the `export` statements with the account SID and auth token described under ["Setup"](https://github.com/hkcountryman/capstone-bot#visual-studio-code). It should look something like this:
 
@@ -175,7 +175,7 @@ source ./venv/bin/activate  # activate virtual environment
 flask run --debugger --port 8080  # run Flask in debug mode for hot reloading while developing
 ```
 
-#### Manually (option 3)
+## Manually (option 3)
 
 Otherwise, first set the environment variables `TWILIO_NUMBER`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `LIBRETRANSLATE`, and optionally `TRANSLATION_TIMEOUT`, the values of which are described above under ["Setup"](https://github.com/hkcountryman/capstone-bot#visual-studio-code):
 
@@ -199,7 +199,7 @@ Next, use ngrok to expose a temporary, public URL for the server:
 ngrok http 8080
 ```
 
-#### Connect Twilio sandbox to ngrok URL (for all options)
+## Connect Twilio sandbox to ngrok URL (for all options)
 
 Set your auth token in ngrok via `ngrok authtoken <auth token>`. You only need to do this once.
 
